@@ -1406,6 +1406,139 @@ iframe {
     object-fit: contain;
 }
 
+/* ---------- Vídeos ---------- */
+.videos-section {
+    background: var(--accent-color);
+}
+
+.videos-note {
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    color: var(--light-text);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.video-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--secondary-color);
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+}
+
+.video-facade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: block;
+    cursor: pointer;
+}
+
+.video-facade:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: -3px;
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: rgba(139, 71, 68, 0.92);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.video-play svg {
+    width: 30px;
+    height: 30px;
+}
+
+.video-facade:hover .video-play,
+.video-facade:focus-visible .video-play {
+    background: #713936;
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+}
+
+.video-title {
+    font-size: 1.15rem;
+    color: var(--secondary-color);
+    font-family: 'Playfair Display', serif;
+}
+
+.video-link {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.video-link:hover {
+    border-bottom-color: currentColor;
+}
+
+@media (max-width: 600px) {
+    .video-play {
+        width: 56px;
+        height: 56px;
+    }
+
+    .video-play svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
 /* Botón de play sobre medios (carrusel y fullscreen) */
 .media-play-btn {
     position: absolute;

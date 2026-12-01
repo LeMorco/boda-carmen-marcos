@@ -1,14 +1,14 @@
 # Boda Karmen y Marcos
 
 Web de la boda: información del evento, itinerario, alojamiento, cuenta atrás y
-galerías de fotos (fotógrafa, fotomatón, ONCE y analógicas).
+galerías de fotos (fotógrafa, fotomatón, ONCE y analógicas) y vídeos.
 
 ## Estructura
 
 ```
 index.html              Página principal
 css/styles.css          Estilos
-js/                     Scripts (galerías, carrusel, descargas, animaciones)
+js/                     Scripts (galerías, carrusel, vídeos, descargas, animaciones)
 images/                 Fotos del carrusel
 FOTOMATON/              Fotos del fotomatón
 ONCE/                   Fotos de la fiesta de ONCE
@@ -96,6 +96,24 @@ pulsa «Ir» (o Intro) para saltar directamente a esas fotos.
   34 páginas, se muestra la 34.
 - Si el campo se deja vacío, se mantiene la página actual.
 - El campo se actualiza solo al usar las flechas o el salto de página.
+
+## Vídeos
+
+Los vídeos se incrustan desde YouTube en una sección propia (`#videos`), debajo
+de las fotos. La miniatura es una imagen ligera y el reproductor solo se carga
+al pulsar sobre el vídeo, así que la página no se ralentiza ni envía cookies de
+YouTube hasta que alguien quiere verlo.
+
+Los vídeos están en el array `VIDEOS` de `js/videos.js`. Para añadir otro, copia
+una línea y cambia el `id` (lo que va después de `v=` en la URL de YouTube) y el
+título:
+
+```js
+[
+    { id: 'Xnpr7TII-vA', title: 'Ceremonia boda Karmen y Marcos' },
+    { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' }
+]
+```
 
 ## Publicación
 
