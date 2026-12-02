@@ -14,7 +14,9 @@
     var VIDEOS = [
         { id: 'Xnpr7TII-vA', title: 'Ceremonia boda Karmen y Marcos' },
         { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' },
-        { id: 'AiNBg9MAQVw', title: 'Concierto AcanoA' }
+        // `external: true` abre el vídeo en YouTube: este tiene la inserción
+        // bloqueada por derechos de autor y no se puede reproducir incrustado.
+        { id: 'AiNBg9MAQVw', title: 'Concierto AcanoA', external: true }
     ];
 
     var grid = document.getElementById('videoGrid');
@@ -165,6 +167,32 @@
 
         var frame = document.createElement('div');
         frame.className = 'video-frame';
+
+        // Vídeos marcados como externos abren YouTube directamente al pulsarlos.
+        if (video.external) {
+            frame.appendChild(createExternalLink(video));
+
+            var externalInfo = document.createElement('div');
+            externalInfo.className = 'video-info';
+
+            var externalTitle = document.createElement('h3');
+            externalTitle.className = 'video-title';
+            externalTitle.textContent = video.title;
+
+            var externalLink = document.createElement('a');
+            externalLink.className = 'video-link';
+            externalLink.href = watchUrl(video);
+            externalLink.target = '_blank';
+            externalLink.rel = 'noopener noreferrer';
+            externalLink.textContent = 'Ver en YouTube';
+
+            externalInfo.appendChild(externalTitle);
+            externalInfo.appendChild(externalLink);
+
+            card.appendChild(frame);
+            card.appendChild(externalInfo);
+            return card;
+        }
 
         var facade = document.createElement('button');
         facade.type = 'button';

@@ -117,10 +117,14 @@ título:
 ```
 
 Si un vídeo tiene la inserción desactivada en YouTube (error 150 del
-reproductor), la tarjeta conserva su miniatura y el botón de play, y al pulsarlo
-se abre el vídeo en YouTube en una pestaña nueva en lugar de mostrar un cartel de
-error. Cuando el propietario active «Permitir inserción» en YouTube Studio, el
-vídeo volverá a reproducirse dentro de la página sin tocar nada.
+reproductor, normalmente por una reclamación de derechos de autor sobre la
+música), se marca con `external: true` en el array: la tarjeta se ve igual que
+las demás, pero al pulsar el play se abre el vídeo en YouTube en una pestaña
+nueva. Si más adelante se desbloquea, basta con quitar esa marca para que vuelva
+a reproducirse dentro de la página.
+
+Si el bloqueo no se ha marcado a mano, el reproductor detecta el error y
+restaura la miniatura con un enlace a YouTube en lugar del cartel de error.
 
 ## Publicación
 
