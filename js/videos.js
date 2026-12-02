@@ -1,5 +1,5 @@
 /**
- * Vídeos de la ceremonia en YouTube.
+ * Vídeos de la boda en YouTube.
  *
  * La miniatura es una imagen ligera y el reproductor de YouTube solo se carga
  * al pulsar sobre el vídeo: así la página sigue siendo rápida y no se envían
@@ -13,7 +13,8 @@
 
     var VIDEOS = [
         { id: 'Xnpr7TII-vA', title: 'Ceremonia boda Karmen y Marcos' },
-        { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' }
+        { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' },
+        { id: 'AiNBg9MAQVw', title: 'Concierto AcanoA' }
     ];
 
     var grid = document.getElementById('videoGrid');
@@ -57,10 +58,15 @@
         thumb.height = 720;
         thumb.loading = 'lazy';
         thumb.decoding = 'async';
-        // Algunos vídeos no tienen miniatura grande: se usa la de 480 px.
+        // Si el vídeo no tiene miniatura grande (o todavía no tiene ninguna), se
+        // prueba la de 480 px y, si tampoco existe, se deja el marco con el play.
         thumb.addEventListener('error', function () {
-            if (thumb.dataset.fallback) return;
-            thumb.dataset.fallback = '1';
+            if (thumb.dataset.fallback === 'hq') {
+                thumb.remove();
+                facade.classList.add('video-facade--nothumb');
+                return;
+            }
+            thumb.dataset.fallback = 'hq';
             thumb.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(video.id) + '/hqdefault.jpg';
         });
 

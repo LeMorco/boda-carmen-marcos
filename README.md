@@ -111,7 +111,8 @@ título:
 ```js
 [
     { id: 'Xnpr7TII-vA', title: 'Ceremonia boda Karmen y Marcos' },
-    { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' }
+    { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' },
+    { id: 'AiNBg9MAQVw', title: 'Concierto AcanoA' }
 ]
 ```
 
