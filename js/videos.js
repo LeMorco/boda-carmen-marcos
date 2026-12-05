@@ -13,7 +13,9 @@
 
     var VIDEOS = [
         { id: 'hF9qQVC2RLo', title: 'Trailer boda Karmen y Marcos' },
+        { id: 'C-P4DwEVHZM', title: 'Preparativos boda Karmen y Marcos' },
         { id: 'Xnpr7TII-vA', title: 'Ceremonia boda Karmen y Marcos' },
+        { id: 'a7eblcFvjLo', title: 'Baile folk boda Karmen y Marcos' },
         { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' },
         // `external: true` abre el vídeo en YouTube: este tiene la inserción
         // bloqueada por derechos de autor y no se puede reproducir incrustado.
