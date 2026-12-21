@@ -19,6 +19,8 @@
         { id: 'kN8fvHFXORw', title: 'Micro abierto boda Karmen y Marcos', external: true },
         { id: 'a7eblcFvjLo', title: 'Baile folk boda Karmen y Marcos' },
         { id: 'txN5UHVvgvo', title: 'Concurso boda Karmen y Marcos' },
+        // Nueva cena
+        { id: 'MfkcyOxlZls', title: 'Cena boda Karmen y Marcos' }, // `external: true` si YouTube bloquea la inserción
         // `external: true` abre el vídeo en YouTube: este tiene la inserción
         // bloqueada por derechos de autor y no se puede reproducir incrustado.
         { id: 'AiNBg9MAQVw', title: 'Concierto AcanoA', external: true }
